@@ -15,7 +15,7 @@ if (-not (Test-Path $InPngDir)) {
     exit 0
 }
 
-$exe = Join-Path $PSScriptRoot "zig-out\bin\viethoa.exe"
+$exe = if (Test-Path (Join-Path $PSScriptRoot "viethoa.exe")) { Join-Path $PSScriptRoot "viethoa.exe" } else { Join-Path $PSScriptRoot "zig-out\bin\viethoa.exe" }
 $tmpBmp = "_work\_tmp_pack.bmp"
 $pngs = Get-ChildItem -Path $InPngDir -Filter "*.png" | Sort-Object Name
 

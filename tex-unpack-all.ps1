@@ -7,7 +7,7 @@ param(
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 
-$exe = Join-Path $PSScriptRoot "zig-out\bin\viethoa.exe"
+$exe = if (Test-Path (Join-Path $PSScriptRoot "viethoa.exe")) { Join-Path $PSScriptRoot "viethoa.exe" } else { Join-Path $PSScriptRoot "zig-out\bin\viethoa.exe" }
 $tmpBmp = "_work\_tmp_unpack.bmp"
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 

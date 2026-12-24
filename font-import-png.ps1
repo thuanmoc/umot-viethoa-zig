@@ -6,7 +6,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
-$exe = Join-Path $PSScriptRoot "zig-out\bin\viethoa.exe"
+$exe = if (Test-Path (Join-Path $PSScriptRoot "viethoa.exe")) { Join-Path $PSScriptRoot "viethoa.exe" } else { Join-Path $PSScriptRoot "zig-out\bin\viethoa.exe" }
 $tmpBmp = "_work\_tmp_font_in.bmp"
 
 $img = New-Object System.Drawing.Bitmap((Resolve-Path $InPng).Path)
