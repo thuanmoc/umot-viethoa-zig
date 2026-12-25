@@ -1,0 +1,11 @@
+.zig-cache/
+zig-out/
+*.pdb
+*.bak
+*.log
+*.sdat
+*.fnt
+*.tex
+*.bmp
+*.png
+_work/
