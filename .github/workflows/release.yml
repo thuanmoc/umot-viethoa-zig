@@ -38,7 +38,6 @@ jobs:
           Copy-Item "zig-out\bin\viethoa.exe" "$stage\"
           Copy-Item "zig-out\bin\dinput8.dll" "$stage\"
           Copy-Item "*.ps1" "$stage\"
-          Copy-Item "README.md" "$stage\"
           Copy-Item -Recurse "prebuilt" "$stage\prebuilt"
 
           $zipName = "umot-viethoa-$tag.zip"
